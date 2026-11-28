@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2F163" />
+      <stop offset="100%" stop-color="#A8B738" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#grad)" />
+  <g fill="#090B0E">
+    <!-- Stylized Barbell / Strength Motif -->
+    <!-- Barbell Sleeves & Plates -->
+    <rect x="8" y="28.5" width="48" height="7" rx="3.5" />
+    <rect x="12" y="16" width="6" height="32" rx="3" />
+    <rect x="20" y="20" width="4" height="24" rx="2" />
+    <rect x="40" y="20" width="4" height="24" rx="2" />
+    <rect x="46" y="16" width="6" height="32" rx="3" />
+    <!-- Center Hex / Weight Plate Cutout -->
+    <circle cx="32" cy="32" r="5" fill="#E2F163" />
+  </g>
+</svg>

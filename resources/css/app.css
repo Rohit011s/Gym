@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Syne', system-ui, sans-serif;
+    --color-gym-dark: #090B0E;
+    --color-gym-surface: #12151B;
+    --color-gym-card: #181C24;
+    --color-gym-border: #252B37;
+    --color-gym-accent: #E2F163;
+    --color-gym-accent-hover: #D4E350;
+    --color-gym-gold: #D4AF37;
+    --color-gym-muted: #8E9BAE;
+}
+
+/* Custom athletic luxury styling */
+html {
+    scroll-behavior: smooth;
+    background-color: #090B0E;
+    color: #F1F5F9;
+}
+
+/* GPU-accelerated smooth scroll reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+/* Smooth stagger delay helpers */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+
+/* Hero entrance keyframes */
+@keyframes hero-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-hero-title {
+    animation: hero-fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero-sub {
+    animation: hero-fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+    opacity: 0;
+}
+
+.animate-hero-cta {
+    animation: hero-fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
+    opacity: 0;
+}
+
+/* Gentle atmospheric CTA glow */
+@keyframes cta-glow {
+    0%, 100% {
+        box-shadow: 0 0 20px -3px rgba(226, 241, 99, 0.25);
+    }
+    50% {
+        box-shadow: 0 0 30px 4px rgba(226, 241, 99, 0.45);
+    }
+}
+
+.animate-cta-glow {
+    animation: cta-glow 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .animate-hero-title,
+    .animate-hero-sub,
+    .animate-hero-cta,
+    .animate-cta-glow {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* Focus visibility for accessibility WCAG 2.2 AA */
+:focus-visible {
+    outline: 2px solid #E2F163;
+    outline-offset: 3px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #090B0E;
+}
+::-webkit-scrollbar-thumb {
+    background: #252B37;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #3B4455;
+}

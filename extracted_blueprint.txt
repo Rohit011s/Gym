@@ -1,0 +1,1043 @@
+GYMFLOW  /  MASTER PROJECT DOCUMENT
+
+Premium Gym Website
+
+Finalized Requirements, Technology, Architecture, Security & Engineering Rules
+
+PROJECT STATUS
+
+Scope and architecture finalized for implementation. This is the single source of truth for the website build and client reuse.
+
+DOCUMENT CONTROL
+
+FINAL VALUE
+
+Version
+
+1.0 — consolidated
+
+Date
+
+21 November 2026
+
+Business model
+
+Reusable gym website sold as individual client installations
+
+Application type
+
+Laravel Blade monolith with private admin panel
+
+Delivery stage
+
+Approved blueprint; implementation not yet performed
+
+Open architecture decisions
+
+None — all implementation defaults are specified below
+
+Purpose
+
+This document consolidates the decisions finalized during the conversation. It covers the premium website product, user-facing requirements, exact PHP/Laravel stack, reusable single-installation approach, technical components, strict security controls, tests, deployment standards and project completion rules.
+
+Website-specific facts such as each gym name, phone number, facility list and photographs are deployment content inputs, not unresolved architecture decisions. They must be supplied and approved for each client before launch.
+
+01  Executive decisions — locked
+
+Area
+
+Finalized decision
+
+Product
+
+Premium, authentic, responsive public gym website designed to convert local visitors to real enquiries and trial requests.
+
+Target customer
+
+Independent gyms, fitness clubs, personal training studios; initially marketed to local businesses, including Udaipur.
+
+Deployment model
+
+One gym per installation. Reuse the same code repository; isolate configuration, database, media, secrets, backups and server deployment per gym.
+
+Backend
+
+Laravel 13, PHP 8.3 or newer supported runtime.
+
+Public frontend
+
+Blade templates, Tailwind CSS 4, Alpine.js and Vite. No React, Vue, Next.js or separate SPA.
+
+Dynamic forms
+
+Livewire 4 for enquiry and trial request interactions.
+
+Administration
+
+Filament 5 admin panel with authenticated Owner and optional Editor roles; public users do not log in.
+
+Database
+
+MySQL 8.x with Eloquent, migrations, constraints and indexes.
+
+Visual direction
+
+Dark-led athletic luxury, editorial typography, elegant photography, restrained movement and balanced lighter sections.
+
+Primary conversion
+
+Configurable trial request or visit enquiry, WhatsApp and click-to-call.
+
+Initial scope limits
+
+No member portal, payments, attendance, diet or workout tracking, gym payroll or multi-tenant SaaS.
+
+Security level
+
+Secure-by-default with parameter binding, standard authentication, MFA, roles/policies, protected sessions, validation, CSRF, escaping, rate limiting and secure upload processing.
+
+NO UNRESOLVED BUILD QUESTIONS
+
+The stack, scope, application boundaries, roles, security minimums and development approach are fixed. Individual gym business data will be entered through approved configuration or admin content and verified before go-live.
+
+02  Business context and success criteria
+
+The product is intended to be demonstrated to prospective local gym owners and adapted for each paying client. Google Maps prospect searches, phone numbers and website-status checks belong to the sales workflow and are not automatically trusted website content.
+
+Primary audiences
+
+Gym visitor comparing nearby gyms, schedules, facilities and membership options.
+
+First-time member evaluating trust, value, training support and location.
+
+Experienced gym member reviewing equipment and advanced training programs.
+
+Personal training prospect who wants to understand coaches and request a consultation.
+
+Gym owner or editor who manages services, media, prices and incoming leads.
+
+Product success signals
+
+A visitor understands the gym and its location quickly.
+
+Key sections load quickly on ordinary mobile connections.
+
+Visitors can contact, navigate to and request a visit or trial without confusion.
+
+All public claims are owner-approved and credible.
+
+Owners can review enquiries and maintain important content without code changes.
+
+03  Brand, UI and UX standards
+
+Design domain
+
+Approved standard
+
+Look and feel
+
+Premium athletic / editorial, modern and credible rather than generic template.
+
+Palette
+
+Deep charcoal and warm off-white with one configurable accent color.
+
+Typography
+
+Bold display headlines plus legible body type; coherent hierarchy and controlled line length.
+
+Media
+
+High-resolution authentic gym photos, with consent and image rights; optimized for web.
+
+Layout
+
+Spacious grids, quality whitespace, deliberate asymmetry and responsive compositions.
+
+Buttons
+
+Clear primary and secondary CTAs; consistent hover, focus, pressed, loading and disabled states.
+
+Motion
+
+Subtle purposeful CSS/Alpine motion; honor reduced-motion preference.
+
+Authenticity
+
+Never fabricate awards, ratings, member counts, certifications, reviews or trainer expertise.
+
+Mobile
+
+Mobile-first; clear tap targets; no horizontal scroll or oversized imagery.
+
+Accessibility
+
+Target WCAG 2.2 AA, semantic markup, labeled forms, keyboard support and visible focus.
+
+Mandatory design behaviors
+
+Prominent navigation and configurable primary CTA on every core page.
+
+Proper contrast over hero photography; mobile-specific crop where needed.
+
+Authentic trainer profiles and real visitor contact details; demo-only placeholders must never reach production.
+
+No intrusive popups, autoplay audio, infinite animations or fake scarcity.
+
+No dead buttons or ornamental navigation that leads nowhere.
+
+04  Public pages and content modules
+
+Route / page
+
+Required content and actions
+
+/  — Home
+
+Header, hero, gym story, facilities, programs, differentiators, plans preview, trainers preview, testimonials if genuine, final CTA and footer.
+
+/about
+
+Gym story, mission, values, space and facility images, training approach and visit CTA.
+
+/programs
+
+Editable programs with image, audience, benefits, description, session format, duration and trial/enquiry action.
+
+/membership
+
+Membership options by configured duration, real prices or Contact for Price, benefits, terms, FAQs and enquiry CTA.
+
+/trainers
+
+Trainer name, image, specialization, verified credentials, experience and optional consultation enquiry.
+
+/gallery
+
+Categorized genuine imagery, optimized thumbnails and keyboard-accessible enlarged viewer.
+
+/contact
+
+Full address, phone, WhatsApp, operating hours, directions, map and enquiry form.
+
+/privacy-policy
+
+Business-appropriate privacy disclosure, data use, retention and contact details.
+
+/class-schedule
+
+Optional; shown only when genuine class schedules are available.
+
+Homepage flow in approved order
+
+1.  Sticky header with logo, navigation and primary CTA.
+
+2.  Impactful hero image or compressed video; clear value statement and primary trial/visit CTA.
+
+3.  Short gym introduction with authentic imagery.
+
+4.  Real facilities and equipment presentation.
+
+5.  Program cards linking to details or enquiry.
+
+6.  Differentiators supported by genuine gym facts.
+
+7.  Membership preview with clear duration and benefits.
+
+8.  Trainer profiles and approved testimonials, if supplied.
+
+9.  Final visit or trial request CTA, contact information, footer.
+
+05  Public functionality and user journeys
+
+Enquiry form
+
+Required fields: full name, mobile number and selected interest. Optional fields: email and free-text message. Display a privacy notice and record consent where required. Validation happens on the server. Prevent accidental double submission and control abuse through rate limits and a honeypot.
+
+After successful submission, store the lead once, send an owner notification through a configured channel and display clear confirmation. If notification delivery fails, retain the saved lead and retry safely rather than silently losing it.
+
+Trial request process
+
+1.  Visitor opens the configurable trial/visit CTA.
+
+2.  Form collects name, mobile, interested program and preferred date or callback preference.
+
+3.  Server validates, rate-limits and stores the request.
+
+4.  Visitor sees a request-received confirmation, not a guaranteed booking.
+
+5.  Owner receives the request and contacts the visitor to confirm arrangements.
+
+TERMINOLOGY RULE
+
+Unless a live scheduling service confirms a time slot, the system must use the wording Trial Request or Visit Request, never Confirmed Appointment.
+
+Contact actions and memberships
+
+Phone actions use verified tel links; WhatsApp actions use verified business numbers.
+
+Google Maps links point to the actual verified gym location.
+
+Membership prices always show the billing duration and owner-approved inclusion details.
+
+When price disclosure is not approved, show Contact for Price.
+
+Hide optional programs, trainers, class schedules, price cards or testimonials if content is missing.
+
+06  Content administration and roles
+
+Owner and Editor permissions
+
+Action
+
+Owner
+
+Editor
+
+Manage gym information and contact details
+
+Yes
+
+Restricted by policy
+
+Manage programs, facilities, trainers, gallery
+
+Yes
+
+Yes if authorized
+
+Manage memberships, prices and legal content
+
+Yes
+
+No by default
+
+View and manage enquiries
+
+Yes
+
+Only if explicitly authorized
+
+Manage admin users, role permissions and MFA recovery
+
+Yes
+
+No
+
+System configuration and deployment secrets
+
+Server administrator only
+
+No
+
+Roles are policy-enforced on the server, including API-like Livewire actions. An Editor account does not receive privileged access by guessing URLs or modifying submitted fields.
+
+Admin content capabilities
+
+Manage branding, logo, primary colors, gym address, social profiles and operating hours.
+
+Edit hero text, CTA copy, available facilities and training programs.
+
+Create and reorder trainer profiles, membership plans, gallery items and approved testimonials.
+
+Manage FAQs, legal copy and search metadata for each public page.
+
+Read, filter and follow up incoming contact/trial leads with access restrictions.
+
+Toggle optional sections instead of showing empty cards or placeholders.
+
+07  Technology baseline and compatibility
+
+Layer
+
+Selected technology
+
+Use / constraint
+
+Runtime
+
+PHP 8.3+
+
+Use a supported, patched version that satisfies the selected Laravel and package dependencies.
+
+Framework
+
+Laravel 13
+
+Single monolithic application.
+
+Templating
+
+Blade
+
+Public server-rendered pages and shared components.
+
+CSS
+
+Tailwind CSS 4
+
+Token-driven responsive design; minimal custom CSS.
+
+Client interactivity
+
+Alpine.js
+
+Navigation, tabs, galleries, lightweight UI state.
+
+Server-driven UI
+
+Livewire 4
+
+Enquiry and trial forms where interactive server requests are needed.
+
+Admin
+
+Filament 5
+
+Private admin resources and authenticated content workflows.
+
+Database
+
+MySQL 8.x
+
+Client-isolated data with safe constraints.
+
+Assets
+
+Vite
+
+Build, bundle and optimize project assets.
+
+Tests
+
+Pest or PHPUnit
+
+Automated feature, security and unit tests.
+
+Deployment
+
+Nginx or Apache + PHP-FPM
+
+Only /public as document root, HTTPS and restricted file permissions.
+
+Major version choices are a baseline. Before installation, verify actual Composer and NPM package compatibility and use current supported security-patched releases within those selected major versions.
+
+Stack decision rationale
+
+Blade makes public pages naturally server-rendered and straightforward to optimize for local SEO.
+
+Tailwind supports a highly customized premium design without introducing a heavy frontend runtime.
+
+Alpine supplies small browser interactions without SPA infrastructure.
+
+Livewire keeps dynamic form workflows inside Laravel.
+
+Filament speeds up protected content management without affecting the public site design.
+
+One runtime, one deployment and no separate frontend API reduces client setup and maintenance complexity.
+
+08  Runtime architecture and boundaries
+
+PUBLIC VISITOR
+
+   | HTTPS
+
+   v
+
+Laravel web routes -> controllers -> Blade/Tailwind/Alpine -> browser
+
+   |
+
+   +-- Contact / Trial request -> Livewire -> validation + throttle
+
+                                   -> EnquiryService -> MySQL
+
+                                   -> email / notification queue
+
+ADMIN OWNER / EDITOR
+
+   | HTTPS + login + MFA + authorization
+
+   v
+
+Filament /admin -> policies + protected resources -> MySQL / media
+
+Separation of concerns
+
+Part
+
+Responsibility
+
+Routes
+
+Public web URLs, session middleware, rate limits and administrator boundary.
+
+Controllers
+
+Page orchestration and fetching approved published content.
+
+Blade
+
+Escaped HTML presentation; no sensitive business logic.
+
+Alpine
+
+Short-lived user-interface state; never authorization.
+
+Livewire
+
+Validated server-backed form state and submission.
+
+Services
+
+Lead storage, notifications, image handling and reusable workflows.
+
+Models
+
+Relations, scopes and protected persistence behavior.
+
+Policies
+
+Authorization on every protected action and record.
+
+Filament
+
+Admin UI with explicit access policies and private authentication.
+
+MySQL
+
+Strong data separation, constraints, indexes and safe transactions.
+
+Single-installation deployment contract
+
+Each gym gets its own application environment and APP_KEY, database, DB user, upload storage and domain.
+
+Each gym receives its own backups, administrator accounts, settings and content.
+
+Shared source code is deployed separately to each installation, with version-controlled upgrades.
+
+No tenant_id fields, shared client database or runtime cross-gym access is introduced in version 1.
+
+09  Approved repository layout
+
+app/
+
+  Filament/Resources/          # Private admin content resources
+
+  Http/Controllers/Website/    # Public page controllers
+
+  Http/Requests/               # Validated web requests
+
+  Livewire/                    # Contact and trial request forms
+
+  Models/                      # Eloquent models and relations
+
+  Policies/                    # Server-side authorization
+
+  Services/                    # Lead, media, notification workflows
+
+resources/
+
+  views/layouts/website.blade.php
+
+  views/components/website/    # Shared header, cards, CTAs and footer
+
+  views/website/               # All public pages
+
+  views/livewire/              # Livewire form templates
+
+  css/app.css                  # Tailwind and controlled custom CSS
+
+  js/app.js                    # Alpine bootstrap and limited scripts
+
+database/migrations/           # Tables, indexes and constraints
+
+database/seeders/              # Safe demo data, never production fakes
+
+routes/web.php                 # Public routes and access boundaries
+
+tests/Feature/                 # Functional, auth and security tests
+
+tests/Unit/                    # Service-level tests
+
+config/                        # Versioned and env-driven settings
+
+Content model baseline
+
+Model
+
+Typical fields and controls
+
+GymSetting
+
+Business name, headline, address, location URL, phone, WhatsApp, hours, logo, branding and social URLs.
+
+Facility
+
+Title, description, ordered image, visibility and display rank.
+
+Program
+
+Title, summary, details, duration, media, availability and rank.
+
+MembershipPlan
+
+Name, duration, price nullable, public visibility, features, terms and sort order.
+
+Trainer
+
+Name, job title, approved biography, credentials, image, specialization and rank.
+
+GalleryImage
+
+Stored path, category, alt text, approval, copyright/consent note and display order.
+
+Testimonial
+
+Approved quote, attribution, consent status, visibility and position.
+
+FAQ
+
+Question text, answer text, section placement and sort order.
+
+Enquiry
+
+Type, name, phone, email nullable, program nullable, preferred date nullable, status and timestamps.
+
+AdminUser
+
+Credential identity, active flag, role, password hash, MFA controls and audit timestamps.
+
+Use migrations with constraints, indexes, foreign keys, documented optional fields and safe change management. Never persist unneeded health data or sensitive identity documents.
+
+10  Security model — mandatory
+
+SECURITY BASELINE
+
+These are implementation requirements, not optional enhancements. No website can be guaranteed immune to every attack; secure coding, tests, updates, backups and monitoring are continuously required.
+
+10.1  SQL injection and login bypass prevention
+
+Use Laravel/Filament native authentication. Never implement login using an SQL condition assembled from email and password inputs.
+
+Use Eloquent/Query Builder with parameterized values. Never concatenate or interpolate user input into SQL, including raw where/order expressions.
+
+Where dynamic column names or sort directions are needed, select them from fixed server-owned allowlists. Parameter bindings protect values, not SQL identifiers.
+
+Validate all input types and lengths. Use a database user with minimum runtime permissions.
+
+Use Laravel Hash bcrypt/Argon2 and framework password verification; never compare plaintext, MD5 or SHA-1 password values.
+
+Approved illustration:
+
+$validated = $request->validate([
+
+    'email' => ['required', 'email'],
+
+    'password' => ['required', 'string'],
+
+]);
+
+// Use framework authentication, with rate limiting and MFA around it.
+
+Auth::attempt([
+
+    'email' => $validated['email'],
+
+    'password' => $validated['password'],
+
+]);
+
+Never use an SQL string that inserts supplied email/password text directly into a WHERE clause.
+
+10.2  Authentication, MFA and session safety
+
+No public account registration and no default or demo admin credentials in production.
+
+Strong passwords, multi-factor authentication for production administrators and controlled recovery.
+
+Login throttling by identifier and IP, generic failure responses and no user enumeration.
+
+Regenerate the session ID after successful login; invalidate on logout and regenerate CSRF token.
+
+Configure Secure, HttpOnly and suitable SameSite cookies; use HTTPS and reasonable idle session timeout.
+
+Apply canAccessPanel and model policies, active-account checks and least-privilege admin roles.
+
+10.3  XSS, CSRF, validation and authorization
+
+Always escape untrusted Blade output using {{ $value }}; do not render user-editable strings through unescaped template output.
+
+Validate every browser request on the server; front-end-only validation is never sufficient.
+
+Maintain Laravel request-forgery/CSRF protection for state-changing session requests.
+
+Use policy checks before reading or mutating protected records; hiding a button never grants security.
+
+Do not allow request-provided role flags, approvals, admin IDs or guarded attributes in bulk assignment.
+
+Set appropriate CSP, MIME-sniffing prevention, referrer and frame restriction headers.
+
+10.4  Upload and media handling
+
+Initially accept only JPEG, PNG and WebP image content; reject SVG, HTML, scripts, executables and archives.
+
+Check real MIME/content, file size, dimensions and extension on the server.
+
+Generate random server-owned names and safe storage paths; re-encode and strip metadata when practical.
+
+Publish only approved public media; store private originals outside directly reachable web paths.
+
+Do not fetch arbitrary attacker-submitted URLs from the server.
+
+10.5  Privacy, spam, audit and availability
+
+Collect only lead information needed to contact the prospect; disclose purpose and retention.
+
+Throttle public forms, use a honeypot, and add additional bot checks only when justified.
+
+Log privileged access and major configuration changes without storing passwords, raw tokens or unnecessary lead payloads.
+
+Queue and retry notifications safely; do not return other visitors’ lead records.
+
+Maintain tested backups, error monitoring, patching procedures and an incident recovery plan.
+
+11  Strict coding rules — MUST / NEVER
+
+MUST DO
+
+MUST NEVER DO
+
+Write minimal, focused changes and tests.
+
+Refactor unrelated files or add packages just for convenience.
+
+Use Laravel authentication and policy authorization.
+
+Create hand-written SQL login checks or rely on hidden UI controls.
+
+Use bound query parameters and allowlisted sort fields.
+
+Interpolate request input into raw SQL or dynamic identifiers.
+
+Escape user-controlled Blade values.
+
+Render user-entered HTML unsafely.
+
+Validate on server and persist explicit fields.
+
+Trust frontend validation or mass-assign role/approval fields.
+
+Use CSRF, secure sessions, MFA and throttling.
+
+Disable protections to make a feature appear to work.
+
+Validate and re-encode accepted media.
+
+Trust upload filenames, SVG files or external user URLs.
+
+Keep public pages Blade-first and lightweight.
+
+Introduce SPA, heavy animations or extra services without approval.
+
+Write migrations and protected database relations.
+
+Run destructive production commands without backup approval.
+
+Keep secrets outside source control and web root.
+
+Commit .env, raw customer data, tokens, backups or keys.
+
+Report actual verification results.
+
+Claim a feature is secure or tested without evidence.
+
+AI coding agent rules
+
+Read this blueprint and project AGENTS.md before modifying the code.
+
+Only implement an explicitly requested scope; preserve conventions and existing features.
+
+Prefer core Laravel, Blade, Alpine and Tailwind features over unnecessary packages.
+
+Require test coverage for affected business behavior, permissions, user inputs and security-sensitive changes.
+
+Ask for explicit scope approval before adding multi-tenancy, public member accounts, payment gateways, SPA frameworks or external services.
+
+12  Local SEO, performance and accessibility
+
+SEO baseline
+
+Unique editable page titles, meta descriptions, heading hierarchy, readable paths and canonical URLs.
+
+XML sitemap, robots directives, Open Graph previews, accessible alt text and suitable HealthClub / LocalBusiness schema.
+
+Owner-verified location, phone, operating hours and Google Business Profile connection where available.
+
+Avoid misleading structured data, fake ratings, copied locations and keyword-stuffed content.
+
+Performance targets
+
+Metric
+
+Target at 75th percentile
+
+Largest Contentful Paint
+
+2.5 seconds or less
+
+Interaction to Next Paint
+
+200 milliseconds or less
+
+Cumulative Layout Shift
+
+0.1 or less
+
+Images
+
+Responsive, compressed, lazy-loaded below the fold
+
+Fonts and JS
+
+Minimal, efficient and non-blocking where practical
+
+Responsive and accessibility checks
+
+Test representative widths including 320, 375, 390, 768, 1024 and 1440 pixels.
+
+Check keyboard, mobile touch, semantic labels, focus state, color contrast and reduced motion.
+
+Ensure maps, galleries, menus, accordions and forms remain accessible on mobile and keyboard.
+
+13  Scope exclusions and change control
+
+The first deliverable is a premium informational and lead-generation website, not a complete gym management SaaS.
+
+Out of scope for v1
+
+Approval required before inclusion
+
+Public member login and portal
+
+Adds identity and account-support burden.
+
+Payments and subscriptions
+
+Adds payment data, finance workflows and provider integration.
+
+Attendance and access hardware
+
+Adds operational and potentially hardware dependencies.
+
+Workout, diet and health tracking
+
+Adds personal or sensitive data responsibilities.
+
+Trainer payroll and accounting
+
+Adds unrelated business logic.
+
+Multi-branch management and multi-tenancy
+
+Conflicts with one-gym-per-installation decision.
+
+Native mobile application or separate frontend SPA
+
+Not required for marketing and lead capture.
+
+AI fitness recommendations
+
+Beyond present product value and privacy scope.
+
+Changes to scope require a new written decision and corresponding updates to requirements, architecture, security, tests, costs and release criteria.
+
+14  Implementation plan
+
+Phase
+
+Deliverable
+
+Exit criterion
+
+1 — Design foundation
+
+Brand tokens, public layout, header, footer, hero, buttons, cards and responsive conventions.
+
+Visual system works on mobile and desktop.
+
+2 — Public site
+
+All essential pages using Blade and authentic clearly labeled staging content.
+
+Navigation and CTA flows are complete.
+
+3 — Backend workflows
+
+Data model, form validation, lead persistence, notifications and abuse controls.
+
+Valid leads are stored; invalid input rejected.
+
+4 — Protected administration
+
+Filament resources, Owner/Editor policies, MFA and content workflows.
+
+Only authorized roles can edit or view data.
+
+5 — Hardening and launch
+
+Security tests, accessibility, SEO, speed, media checks, backup/restore and production deployment.
+
+Release gate passes; gym owner approves all content.
+
+Development and release evidence
+
+Version-controlled repository with reviewed migrations and a documented environment template.
+
+Automated tests and build/lint results, including security-critical regression checks.
+
+Protected staging environment with representative authentic-looking but clearly labeled demo data.
+
+Deployment runbook, backup/restore, credentials handover and client-specific publication sign-off.
+
+15  Security and feature acceptance matrix
+
+Test area
+
+Must pass before launch
+
+Injection
+
+SQL-like inputs cannot alter query logic, bypass login or disclose data.
+
+Authentication
+
+Valid login works with MFA, invalid login fails, rate limiting works, sessions rotate and logout invalidates.
+
+Authorization
+
+Anonymous requests cannot enter /admin; Editor cannot perform Owner-only actions; record IDs cannot bypass policies.
+
+CSRF and XSS
+
+State-changing requests require appropriate forgery protection; stored visitor text is safely escaped.
+
+Validation
+
+Invalid fields fail with clear errors, unauthorized fields are ignored/rejected, duplicates are handled safely.
+
+Uploads
+
+Invalid MIME, oversize, dangerous and traversal-style filenames are rejected; approved images process safely.
+
+Lead workflow
+
+Lead stored once; failed notifications are safely retried.
+
+Public pages
+
+All required routes render, optional sections hide cleanly, navigation and CTAs reach correct destinations.
+
+Content trust
+
+Verified address, phone, trainer information, membership values and approved reviews only.
+
+Production
+
+HTTPS, debug disabled, /public document root, secure cookies, secrets blocked and backups verified.
+
+Responsive UX
+
+Navigation, keyboard use, gallery and forms work on mobile.
+
+SEO and speed
+
+Valid metadata, sitemap, local schema and measured speed.
+
+16  Per-gym configuration checklist
+
+All items below are predefined content inputs for each client. Their values differ between installations; they are not pending system design decisions.
+
+Required before publishing
+
+Default handling when unavailable
+
+Legal/display gym name, approved logo, brand colors
+
+Use neutral staging identity only; block public launch until approved.
+
+Physical address, verified map link, phone and WhatsApp
+
+Keep contact action unpublished until verified; publication requires valid contact route.
+
+Opening hours and supported services/programs
+
+Hide unknown services; publish only owner-confirmed hours.
+
+Facilities, trainers, genuine photos and approved rights
+
+Hide optional cards; no fabricated names, images or credentials.
+
+Membership duration, price and terms
+
+Use Contact for Price if owner chooses not to publish prices.
+
+Trial availability and enquiry routing email
+
+Use Visit Request when free trial is not offered; confirm owner notification destination.
+
+Testimonials and consent
+
+Hide testimonials when there is no permission-based source.
+
+Privacy, accounts, domain, TLS and backup destination
+
+Require owner approval, secure admin setup and one isolated hosting, database and backup environment per gym.
+
+17  Project definition of done
+
+1.  The public website is visually premium, authentic, responsive, keyboard-accessible and complete.
+
+2.  Every visible CTA, phone number, WhatsApp action, map link and enquiry form works.
+
+3.  Form workflows validate and store real leads without leaking other users’ information.
+
+4.  Owners manage allowed content through secured Filament pages; editors are restricted by policy.
+
+5.  SQL injection, unauthorized admin access, XSS, CSRF, upload and mass-assignment regression tests pass.
+
+6.  SEO metadata, performance checks, backup/restore, error monitoring and HTTPS are verified.
+
+7.  Gym-specific facts and media are approved; no placeholder claims remain in production.
+
+8.  The implementation respects a one-gym-per-installation Laravel Blade architecture.
+
+FINAL PROJECT DEFINITION
+
+A production-ready, premium, customizable gym marketing and enquiry website built with Laravel Blade, deployed individually for each client and managed through a private secure admin panel. The specification contains no unresolved architectural decisions.
+
+18  Engineering reference links
+
+Laravel framework and Blade: https://laravel.com/docs/13.x/blade
+
+Laravel authentication and sessions: https://laravel.com/docs/13.x/authentication
+
+Laravel query parameter binding: https://laravel.com/docs/13.x/queries
+
+Laravel authorization: https://laravel.com/docs/13.x/authorization
+
+Laravel request forgery protection: https://laravel.com/docs/13.x/csrf
+
+Laravel deployment: https://laravel.com/docs/13.x/deployment
+
+Filament: https://filamentphp.com/docs/5.x/introduction/overview
+
+OWASP SQL injection prevention: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+
+OWASP Authentication: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+
+OWASP File Upload: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+
+WCAG 2.2: https://www.w3.org/TR/WCAG22/
+
+End of consolidated specification — Version 1.0. Changes must be documented and reviewed before implementation.
